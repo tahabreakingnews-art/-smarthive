@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartHive | Blog</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Lora:ital,wght@0,400;0,500;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1a1a;
+      --ink-light: #3d3d3d;
+      --cream: #f7f4ef;
+      --warm-white: #fefcf8;
+      --gold: #b8860b;
+      --gold-light: #d4a017;
+      --accent: #2c5f8a;
+      --rule: #c8bfb0;
+      --sidebar-bg: #1a1a1a;
+    }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── TOP MASTHEAD ── */
+    .masthead {
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #0f0f0f 100%);
+      color: #fff;
+      text-align: center;
+      padding: 56px 24px 44px;
+      position: relative;
+      overflow: hidden;
+    }
+    .masthead::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent, transparent 60px,
+        rgba(255,255,255,.025) 60px, rgba(255,255,255,.025) 61px
+      );
+    }
+    .masthead::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #fff, transparent);
+      opacity: .15;
+    }
+    .masthead-label {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.5);
+      margin-bottom: 18px;
+    }
+    .masthead h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 8vw, 82px);
+      font-weight: 900;
+      letter-spacing: -2px;
+      line-height: 1;
+      color: #ffffff;
+      position: relative;
+    }
+    /* SmartHive — "Hive" in clean white, no yellow */
+    .masthead h1 span {
+      color: #ffffff;
+      font-style: italic;
+      opacity: .85;
+    }
+    .masthead-tagline {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: rgba(255,255,255,.45);
+      margin-top: 14px;
+      letter-spacing: .5px;
+    }
+    .masthead-date {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: rgba(255,255,255,.25);
+      margin-top: 20px;
+      text-transform: uppercase;
+    }
+
+    /* ── COUNTER STRIP ── */
+    .stats-strip {
+      background: #fff;
+      border-bottom: 1px solid var(--rule);
+      padding: 18px 24px;
+    }
+    .stats-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1;
+      display: block;
+    }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #999;
+      margin-top: 3px;
+      display: block;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--warm-white);
+      border-bottom: 1px solid var(--rule);
+      border-top: 3px solid var(--gold);
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    nav ul li a {
+      display: block;
+      padding: 14px 20px;
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--ink-light);
+      text-decoration: none;
+      transition: color .2s;
+      border-bottom: 2px solid transparent;
+    }
+    nav ul li a:hover, nav ul li.active a {
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 24px;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 56px;
+    }
+    @media (max-width: 768px) {
+      .container { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    /* ── FEATURED POST ── */
+    .featured {
+      background: #ffffff;
+      border: none;
+      border-left: 5px solid #1a1a1a;
+      border-radius: 0 4px 4px 0;
+      padding: 40px;
+      margin-bottom: 40px;
+      position: relative;
+      box-shadow: 0 2px 20px rgba(0,0,0,.07);
+    }
+    .featured-tag {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .featured h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .featured h2 a { color: var(--ink); text-decoration: none; }
+    .featured h2 a:hover { color: var(--gold); }
+    .featured-meta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      color: #888;
+      letter-spacing: .5px;
+      margin-bottom: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .featured-meta .author { font-weight: 600; color: var(--ink-light); }
+    .featured p {
+      font-family: 'Lora', serif;
+      font-size: 16px;
+      color: var(--ink-light);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--gold);
+      text-decoration: none;
+      transition: gap .2s;
+    }
+    .read-more:hover { gap: 10px; }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .section-divider span {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .section-divider::before, .section-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    /* ── POST CARDS ── */
+    .post-card {
+      background: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: start;
+      box-shadow: 0 1px 12px rgba(0,0,0,.06);
+      transition: transform .25s, box-shadow .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .post-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: #1a1a1a;
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform .3s ease;
+    }
+    .post-card:hover::before { transform: scaleY(1); }
+    .post-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(0,0,0,.12);
+    }
+    .post-card-cat {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #555;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: #f0f0f0;
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 2px;
+    }
+    .post-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+    .post-card h3 a { color: var(--ink); text-decoration: none; }
+    .post-card h3 a:hover { color: #333; text-decoration: underline; }
+    .post-card p {
+      font-family: 'Lora', serif;
+      font-size: 14px;
+      color: #666;
+      line-height: 1.7;
+    }
+    .post-card-meta {
+      font-size: 11px;
+      color: #999;
+      text-align: right;
+      white-space: nowrap;
+      margin-top: 4px;
+    }
+    .post-card-meta .date { display: block; margin-bottom: 4px; }
+    .post-card-meta .read-time {
+      display: inline-block;
+      background: #f5f5f5;
+      border: 1px solid #e0e0e0;
+      padding: 2px 8px;
+      border-radius: 2px;
+      font-size: 10px;
+      color: #777;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {}
+    .sidebar-block {
+      background: var(--warm-white);
+      border: 1px solid var(--rule);
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+    .sidebar-block-title {
+      background: var(--sidebar-bg);
+      color: #fff;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 12px 20px;
+    }
+    .sidebar-block-body { padding: 20px; }
+
+    /* About */
+    .about-avatar {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #8B6914);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 26px; color: #fff;
+      margin: 0 auto 14px;
+    }
+    .about-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .about-bio {
+      font-size: 13px;
+      color: #777;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* Categories */
+    .cat-list { list-style: none; }
+    .cat-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--cream);
+      font-size: 13px;
+    }
+    .cat-list li:last-child { border-bottom: none; }
+    .cat-list li a { color: var(--ink-light); text-decoration: none; }
+    .cat-list li a:hover { color: var(--gold); }
+    .cat-count {
+      background: var(--cream);
+      border: 1px solid var(--rule);
+      font-size: 11px;
+      padding: 1px 7px;
+      color: #888;
+    }
+
+    /* Popular posts */
+    .pop-post {
+      display: flex;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--cream);
+    }
+    .pop-post:last-child { border-bottom: none; }
+    .pop-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--rule);
+      line-height: 1;
+      min-width: 32px;
+    }
+    .pop-info h4 { font-size: 13px; font-weight: 600; margin-bottom: 3px; line-height: 1.3; }
+    .pop-info h4 a { color: var(--ink); text-decoration: none; }
+    .pop-info h4 a:hover { color: var(--gold); }
+    .pop-info span { font-size: 11px; color: #999; }
+
+    /* Tags */
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 11px;
+      letter-spacing: .5px;
+      padding: 4px 10px;
+      border: 1px solid var(--rule);
+      color: var(--ink-light);
+      text-decoration: none;
+      transition: all .2s;
+    }
+    .tag:hover { background: var(--sidebar-bg); color: #fff; border-color: var(--sidebar-bg); }
+
+    /* Newsletter */
+    .newsletter-input {
+      width: 100%;
+      border: 1px solid var(--rule);
+      padding: 10px 14px;
+      font-size: 13px;
+      background: var(--cream);
+      color: var(--ink);
+      margin-bottom: 8px;
+      font-family: inherit;
+      outline: none;
+    }
+    .newsletter-input:focus { border-color: var(--gold); }
+    .newsletter-btn {
+      width: 100%;
+      background: var(--sidebar-bg);
+      color: #fff;
+      border: none;
+      padding: 10px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+      font-family: inherit;
+    }
+    .newsletter-btn:hover { background: var(--gold); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--sidebar-bg);
+      color: #888;
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 12px;
+      letter-spacing: .5px;
+      border-top: 3px solid var(--gold);
+    }
+    footer a { color: var(--gold-light); text-decoration: none; }
+
+    /* ── ANIMATIONS ── */
+
+    /* Page loader */
+    #page-loader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--sidebar-bg);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 16px;
+      transition: opacity .5s ease, visibility .5s ease;
+    }
+    #page-loader.hidden { opacity: 0; visibility: hidden; }
+    .loader-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; color: #fff; letter-spacing: 2px;
+    }
+    .loader-text span { color: var(--gold-light); }
+    .loader-bar {
+      width: 180px; height: 2px;
+      background: #333; overflow: hidden;
+    }
+    .loader-bar::after {
+      content: '';
+      display: block; height: 100%;
+      background: var(--gold-light);
+      animation: loaderSlide 1.2s ease forwards;
+    }
+    @keyframes loaderSlide {
+      from { width: 0; }
+      to   { width: 100%; }
+    }
+
+    /* Masthead entrance */
+    @keyframes mastheadReveal {
+      from { opacity: 0; transform: translateY(-30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .masthead-label { animation: mastheadReveal .7s .2s ease both; }
+    .masthead h1    { animation: mastheadReveal .7s .4s ease both; }
+    .masthead-tagline { animation: mastheadReveal .7s .6s ease both; }
+    .masthead-date  { animation: mastheadReveal .7s .75s ease both; }
+
+    /* Gold shimmer on title — REMOVED, keeping professional white */
+    .masthead h1 span {
+      color: #ffffff;
+      font-style: italic;
+      opacity: .85;
+    }
+
+    /* Scroll-reveal base */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Featured post highlight */
+    .featured {
+      transition: box-shadow .3s ease, transform .3s ease;
+    }
+    .featured:hover {
+      box-shadow: 0 8px 32px rgba(0,0,0,.12);
+      transform: translateY(-3px);
+    }
+
+    /* Post card lift — handled inline above */
+
+    /* Nav link underline slide */
+    nav ul li a {
+      position: relative;
+      border-bottom: none !important;
+    }
+    nav ul li a::after {
+      content: '';
+      position: absolute; bottom: 0; left: 50%; right: 50%;
+      height: 2px; background: var(--gold);
+      transition: left .25s ease, right .25s ease;
+    }
+    nav ul li a:hover::after,
+    nav ul li.active a::after { left: 0; right: 0; }
+
+    /* Read more arrow bounce */
+    @keyframes arrowBounce {
+      0%, 100% { transform: translateX(0); }
+      50%       { transform: translateX(5px); }
+    }
+    .read-more:hover { animation: arrowBounce .5s ease infinite; gap: 6px; }
+
+    /* Tag pop */
+    .tag {
+      transition: all .2s cubic-bezier(.34,1.56,.64,1);
+    }
+    .tag:hover {
+      background: var(--sidebar-bg); color: #fff;
+      border-color: var(--sidebar-bg);
+      transform: scale(1.08);
+    }
+
+    /* Avatar spin on hover */
+    .about-avatar {
+      transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+      cursor: default;
+    }
+    .about-avatar:hover { transform: rotate(15deg) scale(1.1); }
+
+    /* Sidebar blocks slide in from right */
+    .sidebar .sidebar-block {
+      opacity: 0;
+      transform: translateX(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .sidebar .sidebar-block.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Newsletter button ripple */
+    .newsletter-btn { position: relative; overflow: hidden; }
+    .newsletter-btn::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(255,255,255,.15);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s ease;
+    }
+    .newsletter-btn:hover::after { transform: scaleX(1); }
+
+    /* Gold top-border animated on sidebar blocks */
+    .sidebar-block { position: relative; }
+    .sidebar-block::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      height: 2px; width: 0;
+      background: var(--gold);
+      transition: width .4s ease;
+    }
+    .sidebar-block:hover::before { width: 100%; }
+
+    /* Floating gold dots in masthead */
+    .masthead-dot {
+      position: absolute;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      opacity: .4;
+      animation: floatDot linear infinite;
+    }
+    @keyframes floatDot {
+      0%   { transform: translateY(0) scale(1); opacity: .4; }
+      50%  { opacity: .8; }
+      100% { transform: translateY(-120px) scale(.3); opacity: 0; }
+    }
+
+    /* Progress bar at top */
+    #read-progress {
+      position: fixed; top: 0; left: 0; z-index: 999;
+      height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transition: width .1s linear;
+    }
+
+    /* Smooth scroll */
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE LOADER -->
+  <div id="page-loader">
+    <div class="loader-text">Smart<span>Hive</span></div>
+    <div class="loader-bar"></div>
+  </div>
+
+  <!-- SCROLL PROGRESS -->
+  <div id="read-progress"></div>
+
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <p class="masthead-label">Est. 2026 &nbsp;·&nbsp; Ideas · Technology · Society</p>
+    <h1>Smart<span>Hive</span></h1>
+    <p class="masthead-tagline">Where Smart Minds Think, Write & Inspire</p>
+    <p class="masthead-date">May 17, 2026</p>
+  </div>
+
+  <!-- STATS STRIP -->
+  <div class="stats-strip">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <span class="stat-num" data-target="74">0</span>
+        <span class="stat-label">Articles Published</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="12400">0</span>
+        <span class="stat-label">Monthly Readers</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="5">0</span>
+        <span class="stat-label">Categories</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" data-target="3200">0</span>
+        <span class="stat-label">Newsletter Subscribers</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <ul>
+      <li class="active"><a href="#">Home</a></li>
+      <li><a href="#">Technology</a></li>
+      <li><a href="#">Society</a></li>
+      <li><a href="#">Culture</a></li>
+      <li><a href="#">Opinion</a></li>
+      <li><a href="#contact">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+    <main>
+
+      <!-- FEATURED -->
+      <article class="featured reveal">
+        <p class="featured-tag">✦ Featured Post</p>
+        <h2><a href="#">Artificial Intelligence: Friend or Enemy of Humanity?</a></h2>
+        <div class="featured-meta">
+          <span class="author">Muhammad Talha</span>
+          <span>·</span>
+          <span>17 May 2026</span>
+          <span>·</span>
+          <span>8 min read</span>
+        </div>
+        <p>
+          The world is changing at a rapid pace. Artificial Intelligence has found its place in every sphere of life —
+          from medicine to education, from business to politics. But the real question is: are we the true masters of
+          this technology, or is this technology slowly mastering us?
+        </p>
+        <a href="#" class="read-more">Read Full Article &rarr;</a>
+      </article>
+
+      <!-- RECENT POSTS -->
+      <div class="section-divider reveal">
+        <span>Recent Articles</span>
+      </div>
+
+      <article class="post-card reveal">
+        <div>
+          <p class="post-card-cat">Technology</p>
+          <h3><a href="#">The Rise of Digital Economy in Pakistan</a></h3>
+          <p>E-commerce, freelancing and startup culture have given young Pakistanis new hope. But lack of basic infrastructure still remains a major challenge…</p>
+        </div>
+        <div class="post-card-meta">
+          <span class="date">17 May 2026</span>
+          <span class="read-time">6 min</span>
+        </div>
+      </article>
+
+      <article class="post-card reveal">
+        <div>
+          <p class="post-card-cat">Society</p>
+          <h3><a href="#">Why Is Education Still a Crisis in Pakistan?</a></h3>
+          <p>According to UNESCO, millions of children in Pakistan are still out of school. What is the solution to this problem and who bears the responsibility?</p>
+        </div>
+        <div class="post-card-meta">
+          <span class="date">17 May 2026</span>
+          <span class="read-time">7 min</span>
+        </div>
+      </article>
+
+      <article class="post-card reveal">
+        <div>
+          <p class="post-card-cat">Culture</p>
+          <h3><a href="#">Urdu Literature: Old Traditions, New Voice</a></h3>
+          <p>Modern Urdu writers are holding on to their rich literary heritage while bringing a completely fresh style. Social media has given Urdu literature a new life…</p>
+        </div>
+        <div class="post-card-meta">
+          <span class="date">17 May 2026</span>
+          <span class="read-time">5 min</span>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sidebar-block">
+        <div class="sidebar-block-title">About the Author</div>
+        <div class="sidebar-block-body" style="text-align:center;">
+          <div class="about-avatar">M</div>
+          <p class="about-name">Muhammad Talha</p>
+          <p class="about-bio">Writer, researcher and tech enthusiast. Covering Pakistan's social and technological topics for over 3 years.</p>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-block-title">Categories</div>
+        <div class="sidebar-block-body">
+          <ul class="cat-list">
+            <li><a href="#">Technology</a><span class="cat-count">14</span></li>
+            <li><a href="#">Society</a><span class="cat-count">22</span></li>
+            <li><a href="#">Culture</a><span class="cat-count">18</span></li>
+            <li><a href="#">Opinion</a><span class="cat-count">9</span></li>
+            <li><a href="#">Economy</a><span class="cat-count">11</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-block-title">Popular Posts</div>
+        <div class="sidebar-block-body">
+          <div class="pop-post">
+            <span class="pop-num">01</span>
+            <div class="pop-info">
+              <h4><a href="#">Impact of AI on Pakistan</a></h4>
+              <span>3,200 views</span>
+            </div>
+          </div>
+          <div class="pop-post">
+            <span class="pop-num">02</span>
+            <div class="pop-info">
+              <h4><a href="#">Climate Change & Us</a></h4>
+              <span>2,850 views</span>
+            </div>
+          </div>
+          <div class="pop-post">
+            <span class="pop-num">03</span>
+            <div class="pop-info">
+              <h4><a href="#">The Future of Urdu Language</a></h4>
+              <span>2,100 views</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-block-title">Tags</div>
+        <div class="sidebar-block-body">
+          <div class="tag-cloud">
+            <a href="#" class="tag">Pakistan</a>
+            <a href="#" class="tag">AI</a>
+            <a href="#" class="tag">Urdu</a>
+            <a href="#" class="tag">Education</a>
+            <a href="#" class="tag">Tech</a>
+            <a href="#" class="tag">Society</a>
+            <a href="#" class="tag">Economy</a>
+            <a href="#" class="tag">Culture</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-block-title">Newsletter</div>
+        <div class="sidebar-block-body">
+          <p style="font-size:13px;color:#666;margin-bottom:12px;">Get new articles directly in your inbox.</p>
+          <input class="newsletter-input" type="email" placeholder="your@email.com" />
+          <button class="newsletter-btn">Subscribe Now</button>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- CONTACT US SECTION -->
+  <section id="contact" style="background: var(--warm-white); border-top: 3px solid var(--gold); padding: 56px 24px;">
+    <div style="max-width: 700px; margin: 0 auto; text-align: center;">
+      <p style="font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); font-weight:600; margin-bottom:10px;">Get In Touch</p>
+      <h2 style="font-family:'Playfair Display',serif; font-size:36px; font-weight:700; margin-bottom:10px;">Contact Us</h2>
+      <p style="font-family:'Lora',serif; font-style:italic; color:#888; margin-bottom:40px;">Have a question, suggestion or feedback? We are always here to listen.</p>
+
+      <div style="display:flex; justify-content:center; gap:32px; flex-wrap:wrap; margin-bottom:44px;">
+
+        <!-- Email card -->
+        <a href="mailto:muhammadtalha2303@gmail.com" style="text-decoration:none;">
+          <div class="contact-card">
+            <div class="contact-icon">✉</div>
+            <p class="contact-label">Email</p>
+            <p class="contact-value">muhammadtalha2303@gmail.com</p>
+          </div>
+        </a>
+
+        <!-- Phone card -->
+        <a href="tel:+923026563525" style="text-decoration:none;">
+          <div class="contact-card">
+            <div class="contact-icon">📞</div>
+            <p class="contact-label">Phone</p>
+            <p class="contact-value">0302-6563525</p>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- Contact Form -->
+      <div style="background:var(--cream); border:1px solid var(--rule); padding:36px; text-align:left;">
+        <p style="font-family:'Playfair Display',serif; font-size:18px; font-weight:600; margin-bottom:24px; text-align:center;">Send a Message</p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px;">
+          <div>
+            <label style="font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#888; display:block; margin-bottom:6px;">Your Name</label>
+            <input id="cf-name" type="text" placeholder="Muhammad Talha" style="width:100%; border:1px solid var(--rule); padding:10px 14px; font-size:13px; background:var(--warm-white); font-family:inherit; outline:none; transition:border-color .2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--rule)'" />
+          </div>
+          <div>
+            <label style="font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#888; display:block; margin-bottom:6px;">Email</label>
+            <input id="cf-email" type="email" placeholder="your@email.com" style="width:100%; border:1px solid var(--rule); padding:10px 14px; font-size:13px; background:var(--warm-white); font-family:inherit; outline:none; transition:border-color .2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--rule)'" />
+          </div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#888; display:block; margin-bottom:6px;">Subject</label>
+          <input id="cf-subject" type="text" placeholder="Write your subject..." style="width:100%; border:1px solid var(--rule); padding:10px 14px; font-size:13px; background:var(--warm-white); font-family:inherit; outline:none; transition:border-color .2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--rule)'" />
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#888; display:block; margin-bottom:6px;">Message</label>
+          <textarea id="cf-msg" rows="4" placeholder="Write your message here..." style="width:100%; border:1px solid var(--rule); padding:10px 14px; font-size:13px; background:var(--warm-white); font-family:'Lora',serif; outline:none; resize:vertical; transition:border-color .2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--rule)'"></textarea>
+        </div>
+        <div style="text-align:center;">
+          <button id="cf-btn" onclick="sendContactForm()" style="background:var(--sidebar-bg); color:#fff; border:none; padding:13px 40px; font-size:11px; letter-spacing:2px; text-transform:uppercase; font-weight:600; cursor:pointer; font-family:inherit; transition:background .2s;">
+            Send Message &rarr;
+          </button>
+          <p id="cf-msg-status" style="margin-top:12px; font-size:13px; color:green; display:none;">✓ Thank you! Your message has been received. We will reply soon.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .contact-card {
+      background: var(--sidebar-bg);
+      color: #fff;
+      padding: 28px 36px;
+      min-width: 220px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .contact-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(0,0,0,.2);
+    }
+    .contact-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .contact-label {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+    .contact-value {
+      font-family: 'Lora', serif;
+      font-size: 13px;
+      color: #ccc;
+      word-break: break-all;
+    }
+    #cf-btn:hover { background: var(--gold); }
+    @media (max-width: 600px) {
+      .contact-card { min-width: 160px; padding: 20px 20px; }
+    }
+  </style>
+
+  <!-- FOOTER -->
+  <footer>
+    <p style="margin-bottom:8px;">
+      &copy; 2026 <strong style="color:#ccc;">SmartHive</strong> &nbsp;·&nbsp; 
+      <a href="#">Privacy</a> &nbsp;·&nbsp; 
+      <a href="#contact">Contact</a> &nbsp;·&nbsp; 
+      <a href="#">RSS</a>
+    </p>
+    <p style="margin-bottom:6px;">
+      <a href="mailto:muhammadtalha2303@gmail.com">muhammadtalha2303@gmail.com</a>
+      &nbsp;·&nbsp;
+      <a href="tel:+923026563525">0302-6563525</a>
+    </p>
+    <p>Freedom of thought, power of words.</p>
+  </footer>
+
+  <!-- FLOATING DOTS SCRIPT -->
+  <script>
+    // Add floating dots to masthead
+    const masthead = document.querySelector('.masthead');
+    for (let i = 0; i < 12; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'masthead-dot';
+      dot.style.left = Math.random() * 100 + '%';
+      dot.style.top = Math.random() * 100 + '%';
+      dot.style.animationDuration = (4 + Math.random() * 5) + 's';
+      dot.style.animationDelay = (Math.random() * 4) + 's';
+      dot.style.width = dot.style.height = (3 + Math.random() * 4) + 'px';
+      masthead.appendChild(dot);
+    }
+
+    // Page loader hide after 1.4s
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('page-loader').classList.add('hidden');
+      }, 1400);
+    });
+
+    // Scroll progress bar
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('read-progress').style.width = pct + '%';
+    });
+
+    // Intersection Observer for reveal elements
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          entry.target.style.transitionDelay = (i * 0.08) + 's';
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // Sidebar blocks slide in
+    const sidebarBlocks = document.querySelectorAll('.sidebar .sidebar-block');
+    const sideObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 120);
+          sideObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    sidebarBlocks.forEach(el => sideObserver.observe(el));
+
+    // Contact form
+    function sendContactForm() {
+      const name = document.getElementById('cf-name').value.trim();
+      const email = document.getElementById('cf-email').value.trim();
+      const msg = document.getElementById('cf-msg').value.trim();
+      if (!name || !email || !msg) {
+        alert('Please fill in all fields.');
+        return;
+      }
+      const mailto = `mailto:muhammadtalha2303@gmail.com?subject=${encodeURIComponent(document.getElementById('cf-subject').value || 'Blog Message')}&body=${encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + msg)}`;
+      window.location.href = mailto;
+      document.getElementById('cf-msg-status').style.display = 'block';
+    }
+    // Animated number counters
+    function animateCounter(el) {
+      const target = parseInt(el.dataset.target);
+      const duration = 1800;
+      const step = target / (duration / 16);
+      let current = 0;
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = target >= 1000 ? Math.floor(current).toLocaleString() : Math.floor(current);
+      }, 16);
+    }
+    const counterEls = document.querySelectorAll('.stat-num[data-target]');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { animateCounter(entry.target); counterObserver.unobserve(entry.target); }
+      });
+    }, { threshold: 0.5 });
+    counterEls.forEach(el => counterObserver.observe(el));
+
+    document.querySelector('.newsletter-btn').addEventListener('click', function() {
+      const inp = document.querySelector('.newsletter-input');
+      if (inp.value.includes('@')) {
+        this.textContent = '✓ Thank You!';
+        this.style.background = '#2d7a2d';
+        setTimeout(() => { this.textContent = 'Subscribe Now'; this.style.background = ''; }, 2500);
+      } else {
+        inp.style.borderColor = '#c0392b';
+        inp.focus();
+        setTimeout(() => inp.style.borderColor = '', 1500);
+      }
+    });
+  </script>
+</body>
+</html>
